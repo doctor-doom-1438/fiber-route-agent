@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the version used for your experiment."
+title: "纤路 · Fiber Route Agent"
+type: software
+authors:
+  - name: "doctor-doom-1438"
+    website: "https://github.com/doctor-doom-1438"
+version: "1.0.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/doctor-doom-1438/fiber-route-agent"
+keywords:
+  - network-resilience
+  - shared-risk-link-group
+  - optical-networks
+  - local-llm

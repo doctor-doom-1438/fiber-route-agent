@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-15T11:22:57.591625+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "elapsed_seconds": 6.979515700000775,
+  "tests": {
+    "run": 10,
+    "failures": 0,
+    "errors": 0
+  },
+  "source_sha256": {
+    "engine.py": "8d0ed64650f9ebb992799ab15c4646639127b61377e456a242c90b16729fb7b3",
+    "topology.json": "58426317131558e2bdfe4f8b24b97e6e392ff6333fc7694430b7df92ffd7dc04",
+    "test_engine.py": "a1c5f8f40f66db8ae2b9246bc1bfc972e5041a8bfa6d3824e53cec943ed79feb",
+    "bench_network.py": "732ce39c8e2eb21dc6ae223b220c5e0a04b75509f46768a53c71b1902c480f96"
+  },
+  "dependencies": "Python standard library only",
+  "model_calls": 0
+}

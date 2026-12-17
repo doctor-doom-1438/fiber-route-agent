@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv -text
+*.log -text
+*.png binary
+*.mp4 binary
+experiments/** -text linguist-generated=true
+docs/media/** linguist-vendored=true
+

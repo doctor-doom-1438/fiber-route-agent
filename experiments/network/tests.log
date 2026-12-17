@@ -1,0 +1,15 @@
+test_audit_recomputes_and_rejects_invalid_paths (test_engine.RoutingTests.test_audit_recomputes_and_rejects_invalid_paths) ... ok
+test_bad_requests (test_engine.RoutingTests.test_bad_requests) ... ok
+test_exact_boundary_and_undirected_links (test_engine.RoutingTests.test_exact_boundary_and_undirected_links) ... ok
+test_failure_taxonomy (test_engine.RoutingTests.test_failure_taxonomy) ... ok
+test_independent_oracle_all_pairs (test_engine.RoutingTests.test_independent_oracle_all_pairs) ... ok
+test_independent_physical_fault_replay (test_engine.RoutingTests.test_independent_physical_fault_replay) ... ok
+test_invalid_topology (test_engine.RoutingTests.test_invalid_topology) ... ok
+test_multiple_srlgs_per_link (test_engine.RoutingTests.test_multiple_srlgs_per_link) ... ok
+test_order_invariance_and_no_mutation (test_engine.RoutingTests.test_order_invariance_and_no_mutation) ... ok
+test_typical_shared_duct_and_safe_detour (test_engine.RoutingTests.test_typical_shared_duct_and_safe_detour) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.931s
+
+OK

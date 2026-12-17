@@ -1,0 +1,281 @@
+{
+  "metadata": {
+    "name": "校园光纤双路由保护演示网",
+    "origin": "原创合成拓扑，供课程设计教学与可复核算法实验使用，非真实学校设施数据",
+    "undirected": true,
+    "latency_semantics": "单程链路时延之和，单位ms",
+    "bandwidth_semantics": "每条保护路径均须具备完整请求带宽，不进行多请求容量预留",
+    "risk_semantics": "同一SRLG内所有链路同时失效，单次只发生一个管道组故障",
+    "coordinates_semantics": "坐标仅用于布局，时延是独立给定的合成属性，不由画布距离推算"
+  },
+  "canvas": {
+    "width": 680,
+    "height": 380
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "label": "校本部",
+      "x": 55,
+      "y": 190
+    },
+    {
+      "id": "B",
+      "label": "图书馆",
+      "x": 195,
+      "y": 75
+    },
+    {
+      "id": "C",
+      "label": "计算中心",
+      "x": 195,
+      "y": 285
+    },
+    {
+      "id": "D",
+      "label": "东区",
+      "x": 345,
+      "y": 75
+    },
+    {
+      "id": "E",
+      "label": "实验楼",
+      "x": 345,
+      "y": 285
+    },
+    {
+      "id": "F",
+      "label": "北区",
+      "x": 485,
+      "y": 55
+    },
+    {
+      "id": "G",
+      "label": "西区",
+      "x": 485,
+      "y": 305
+    },
+    {
+      "id": "H",
+      "label": "灾备中心",
+      "x": 625,
+      "y": 190
+    }
+  ],
+  "srlgs": [
+    {
+      "id": "R2",
+      "label": "图书馆东区管道"
+    },
+    {
+      "id": "R3",
+      "label": "东区灾备管道"
+    },
+    {
+      "id": "R4",
+      "label": "计算中心实验楼管道"
+    },
+    {
+      "id": "R5",
+      "label": "实验楼灾备管道"
+    },
+    {
+      "id": "R6",
+      "label": "西侧入校管道"
+    },
+    {
+      "id": "R7",
+      "label": "西侧灾备管道"
+    },
+    {
+      "id": "R8",
+      "label": "北区汇入管道"
+    },
+    {
+      "id": "R9",
+      "label": "北区灾备管道"
+    },
+    {
+      "id": "R10",
+      "label": "图书馆计算中心管道"
+    },
+    {
+      "id": "R11",
+      "label": "东区实验楼管道"
+    },
+    {
+      "id": "R12",
+      "label": "南北联络管道"
+    },
+    {
+      "id": "R1__e01",
+      "label": "错误独立化:R1/e01"
+    },
+    {
+      "id": "R1__e04",
+      "label": "错误独立化:R1/e04"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "source": "A",
+      "target": "B",
+      "latency_ms": 2,
+      "bandwidth_mbps": 3000,
+      "srlgs": [
+        "R1__e01"
+      ]
+    },
+    {
+      "id": "e02",
+      "source": "B",
+      "target": "D",
+      "latency_ms": 2,
+      "bandwidth_mbps": 3000,
+      "srlgs": [
+        "R2"
+      ]
+    },
+    {
+      "id": "e03",
+      "source": "D",
+      "target": "H",
+      "latency_ms": 2,
+      "bandwidth_mbps": 3000,
+      "srlgs": [
+        "R3"
+      ]
+    },
+    {
+      "id": "e04",
+      "source": "A",
+      "target": "C",
+      "latency_ms": 2,
+      "bandwidth_mbps": 3000,
+      "srlgs": [
+        "R1__e04"
+      ]
+    },
+    {
+      "id": "e05",
+      "source": "C",
+      "target": "E",
+      "latency_ms": 2,
+      "bandwidth_mbps": 3000,
+      "srlgs": [
+        "R4"
+      ]
+    },
+    {
+      "id": "e06",
+      "source": "E",
+      "target": "H",
+      "latency_ms": 2.2,
+      "bandwidth_mbps": 3000,
+      "srlgs": [
+        "R5"
+      ]
+    },
+    {
+      "id": "e07",
+      "source": "A",
+      "target": "G",
+      "latency_ms": 4,
+      "bandwidth_mbps": 1500,
+      "srlgs": [
+        "R6"
+      ]
+    },
+    {
+      "id": "e08",
+      "source": "G",
+      "target": "H",
+      "latency_ms": 4,
+      "bandwidth_mbps": 1500,
+      "srlgs": [
+        "R7"
+      ]
+    },
+    {
+      "id": "e09",
+      "source": "B",
+      "target": "F",
+      "latency_ms": 3,
+      "bandwidth_mbps": 2000,
+      "srlgs": [
+        "R8"
+      ]
+    },
+    {
+      "id": "e10",
+      "source": "F",
+      "target": "H",
+      "latency_ms": 3,
+      "bandwidth_mbps": 2000,
+      "srlgs": [
+        "R9"
+      ]
+    },
+    {
+      "id": "e11",
+      "source": "D",
+      "target": "F",
+      "latency_ms": 1,
+      "bandwidth_mbps": 2000,
+      "srlgs": [
+        "R8"
+      ]
+    },
+    {
+      "id": "e12",
+      "source": "C",
+      "target": "G",
+      "latency_ms": 2,
+      "bandwidth_mbps": 1500,
+      "srlgs": [
+        "R6"
+      ]
+    },
+    {
+      "id": "e13",
+      "source": "E",
+      "target": "G",
+      "latency_ms": 1.2,
+      "bandwidth_mbps": 1500,
+      "srlgs": [
+        "R7"
+      ]
+    },
+    {
+      "id": "e14",
+      "source": "B",
+      "target": "C",
+      "latency_ms": 1,
+      "bandwidth_mbps": 500,
+      "srlgs": [
+        "R10"
+      ]
+    },
+    {
+      "id": "e15",
+      "source": "D",
+      "target": "E",
+      "latency_ms": 1.5,
+      "bandwidth_mbps": 500,
+      "srlgs": [
+        "R11"
+      ]
+    },
+    {
+      "id": "e16",
+      "source": "F",
+      "target": "G",
+      "latency_ms": 2,
+      "bandwidth_mbps": 750,
+      "srlgs": [
+        "R12"
+      ]
+    }
+  ]
+}

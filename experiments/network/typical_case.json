@@ -1,0 +1,1527 @@
+{
+  "shortest_two": {
+    "status": "ok",
+    "failure_code": null,
+    "message": "已找到满足该策略约束的最优路径对",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 10,
+      "failed_srlgs": []
+    },
+    "strategy": "shortest_two",
+    "paths": [
+      {
+        "nodes": [
+          "A",
+          "B",
+          "D",
+          "H"
+        ],
+        "edge_ids": [
+          "e01",
+          "e02",
+          "e03"
+        ],
+        "latency_ms": 6.0,
+        "bottleneck_mbps": 3000,
+        "srlgs": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "hops": 3
+      },
+      {
+        "nodes": [
+          "A",
+          "C",
+          "E",
+          "H"
+        ],
+        "edge_ids": [
+          "e04",
+          "e05",
+          "e06"
+        ],
+        "latency_ms": 6.2,
+        "bottleneck_mbps": 3000,
+        "srlgs": [
+          "R1",
+          "R4",
+          "R5"
+        ],
+        "hops": 3
+      }
+    ],
+    "objective": {
+      "max_latency_ms": 6.2,
+      "total_latency_ms": 12.2,
+      "total_hops": 6
+    },
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 10,
+      "feasible_pair_count": 45,
+      "edge_disjoint_pair_count": 27,
+      "shared_edge_ids": [],
+      "shared_srlgs": [
+        "R1"
+      ]
+    },
+    "fault_replay": {
+      "cases": [
+        {
+          "srlg": "R1",
+          "failed_edge_ids": [
+            "e01",
+            "e04"
+          ],
+          "route_survives": [
+            false,
+            false
+          ],
+          "surviving_routes": [],
+          "service_survives": false
+        },
+        {
+          "srlg": "R2",
+          "failed_edge_ids": [
+            "e02"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R3",
+          "failed_edge_ids": [
+            "e03"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R4",
+          "failed_edge_ids": [
+            "e05"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R5",
+          "failed_edge_ids": [
+            "e06"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R6",
+          "failed_edge_ids": [
+            "e07",
+            "e12"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R7",
+          "failed_edge_ids": [
+            "e08",
+            "e13"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R8",
+          "failed_edge_ids": [
+            "e09",
+            "e11"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R9",
+          "failed_edge_ids": [
+            "e10"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R10",
+          "failed_edge_ids": [
+            "e14"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R11",
+          "failed_edge_ids": [
+            "e15"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R12",
+          "failed_edge_ids": [
+            "e16"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        }
+      ],
+      "passed": 11,
+      "total": 12,
+      "protected_all_srlgs": false,
+      "relevant_passed": 4,
+      "relevant_total": 5
+    },
+    "audit": {
+      "routes": [
+        {
+          "route_index": 0,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "B",
+              "D",
+              "H"
+            ],
+            "edge_ids": [
+              "e01",
+              "e02",
+              "e03"
+            ],
+            "latency_ms": 6.0,
+            "bottleneck_mbps": 3000,
+            "srlgs": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "hops": 3
+          }
+        },
+        {
+          "route_index": 1,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "C",
+              "E",
+              "H"
+            ],
+            "edge_ids": [
+              "e04",
+              "e05",
+              "e06"
+            ],
+            "latency_ms": 6.2,
+            "bottleneck_mbps": 3000,
+            "srlgs": [
+              "R1",
+              "R4",
+              "R5"
+            ],
+            "hops": 3
+          }
+        }
+      ],
+      "constraints_ok": true,
+      "same_endpoints": true,
+      "shared_edge_ids": [],
+      "shared_srlgs": [
+        "R1"
+      ],
+      "edge_disjoint": true,
+      "srlg_disjoint": false,
+      "fault_replay": {
+        "cases": [
+          {
+            "srlg": "R1",
+            "failed_edge_ids": [
+              "e01",
+              "e04"
+            ],
+            "route_survives": [
+              false,
+              false
+            ],
+            "surviving_routes": [],
+            "service_survives": false
+          },
+          {
+            "srlg": "R2",
+            "failed_edge_ids": [
+              "e02"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R3",
+            "failed_edge_ids": [
+              "e03"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R4",
+            "failed_edge_ids": [
+              "e05"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R5",
+            "failed_edge_ids": [
+              "e06"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R6",
+            "failed_edge_ids": [
+              "e07",
+              "e12"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R7",
+            "failed_edge_ids": [
+              "e08",
+              "e13"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R8",
+            "failed_edge_ids": [
+              "e09",
+              "e11"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R9",
+            "failed_edge_ids": [
+              "e10"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R10",
+            "failed_edge_ids": [
+              "e14"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R11",
+            "failed_edge_ids": [
+              "e15"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R12",
+            "failed_edge_ids": [
+              "e16"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          }
+        ],
+        "passed": 11,
+        "total": 12,
+        "protected_all_srlgs": false,
+        "relevant_passed": 4,
+        "relevant_total": 5
+      }
+    }
+  },
+  "edge_disjoint": {
+    "status": "ok",
+    "failure_code": null,
+    "message": "已找到满足该策略约束的最优路径对",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 10,
+      "failed_srlgs": []
+    },
+    "strategy": "edge_disjoint",
+    "paths": [
+      {
+        "nodes": [
+          "A",
+          "B",
+          "D",
+          "H"
+        ],
+        "edge_ids": [
+          "e01",
+          "e02",
+          "e03"
+        ],
+        "latency_ms": 6.0,
+        "bottleneck_mbps": 3000,
+        "srlgs": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "hops": 3
+      },
+      {
+        "nodes": [
+          "A",
+          "C",
+          "E",
+          "H"
+        ],
+        "edge_ids": [
+          "e04",
+          "e05",
+          "e06"
+        ],
+        "latency_ms": 6.2,
+        "bottleneck_mbps": 3000,
+        "srlgs": [
+          "R1",
+          "R4",
+          "R5"
+        ],
+        "hops": 3
+      }
+    ],
+    "objective": {
+      "max_latency_ms": 6.2,
+      "total_latency_ms": 12.2,
+      "total_hops": 6
+    },
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 10,
+      "feasible_pair_count": 27,
+      "edge_disjoint_pair_count": 27,
+      "shared_edge_ids": [],
+      "shared_srlgs": [
+        "R1"
+      ]
+    },
+    "fault_replay": {
+      "cases": [
+        {
+          "srlg": "R1",
+          "failed_edge_ids": [
+            "e01",
+            "e04"
+          ],
+          "route_survives": [
+            false,
+            false
+          ],
+          "surviving_routes": [],
+          "service_survives": false
+        },
+        {
+          "srlg": "R2",
+          "failed_edge_ids": [
+            "e02"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R3",
+          "failed_edge_ids": [
+            "e03"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R4",
+          "failed_edge_ids": [
+            "e05"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R5",
+          "failed_edge_ids": [
+            "e06"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R6",
+          "failed_edge_ids": [
+            "e07",
+            "e12"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R7",
+          "failed_edge_ids": [
+            "e08",
+            "e13"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R8",
+          "failed_edge_ids": [
+            "e09",
+            "e11"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R9",
+          "failed_edge_ids": [
+            "e10"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R10",
+          "failed_edge_ids": [
+            "e14"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R11",
+          "failed_edge_ids": [
+            "e15"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R12",
+          "failed_edge_ids": [
+            "e16"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        }
+      ],
+      "passed": 11,
+      "total": 12,
+      "protected_all_srlgs": false,
+      "relevant_passed": 4,
+      "relevant_total": 5
+    },
+    "audit": {
+      "routes": [
+        {
+          "route_index": 0,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "B",
+              "D",
+              "H"
+            ],
+            "edge_ids": [
+              "e01",
+              "e02",
+              "e03"
+            ],
+            "latency_ms": 6.0,
+            "bottleneck_mbps": 3000,
+            "srlgs": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "hops": 3
+          }
+        },
+        {
+          "route_index": 1,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "C",
+              "E",
+              "H"
+            ],
+            "edge_ids": [
+              "e04",
+              "e05",
+              "e06"
+            ],
+            "latency_ms": 6.2,
+            "bottleneck_mbps": 3000,
+            "srlgs": [
+              "R1",
+              "R4",
+              "R5"
+            ],
+            "hops": 3
+          }
+        }
+      ],
+      "constraints_ok": true,
+      "same_endpoints": true,
+      "shared_edge_ids": [],
+      "shared_srlgs": [
+        "R1"
+      ],
+      "edge_disjoint": true,
+      "srlg_disjoint": false,
+      "fault_replay": {
+        "cases": [
+          {
+            "srlg": "R1",
+            "failed_edge_ids": [
+              "e01",
+              "e04"
+            ],
+            "route_survives": [
+              false,
+              false
+            ],
+            "surviving_routes": [],
+            "service_survives": false
+          },
+          {
+            "srlg": "R2",
+            "failed_edge_ids": [
+              "e02"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R3",
+            "failed_edge_ids": [
+              "e03"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R4",
+            "failed_edge_ids": [
+              "e05"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R5",
+            "failed_edge_ids": [
+              "e06"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R6",
+            "failed_edge_ids": [
+              "e07",
+              "e12"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R7",
+            "failed_edge_ids": [
+              "e08",
+              "e13"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R8",
+            "failed_edge_ids": [
+              "e09",
+              "e11"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R9",
+            "failed_edge_ids": [
+              "e10"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R10",
+            "failed_edge_ids": [
+              "e14"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R11",
+            "failed_edge_ids": [
+              "e15"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R12",
+            "failed_edge_ids": [
+              "e16"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          }
+        ],
+        "passed": 11,
+        "total": 12,
+        "protected_all_srlgs": false,
+        "relevant_passed": 4,
+        "relevant_total": 5
+      }
+    }
+  },
+  "srlg_disjoint": {
+    "status": "ok",
+    "failure_code": null,
+    "message": "已找到满足该策略约束的最优路径对",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 10,
+      "failed_srlgs": []
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [
+      {
+        "nodes": [
+          "A",
+          "B",
+          "D",
+          "H"
+        ],
+        "edge_ids": [
+          "e01",
+          "e02",
+          "e03"
+        ],
+        "latency_ms": 6.0,
+        "bottleneck_mbps": 3000,
+        "srlgs": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "hops": 3
+      },
+      {
+        "nodes": [
+          "A",
+          "G",
+          "E",
+          "H"
+        ],
+        "edge_ids": [
+          "e07",
+          "e13",
+          "e06"
+        ],
+        "latency_ms": 7.4,
+        "bottleneck_mbps": 1500,
+        "srlgs": [
+          "R5",
+          "R6",
+          "R7"
+        ],
+        "hops": 3
+      }
+    ],
+    "objective": {
+      "max_latency_ms": 7.4,
+      "total_latency_ms": 13.4,
+      "total_hops": 6
+    },
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 10,
+      "feasible_pair_count": 9,
+      "edge_disjoint_pair_count": 27,
+      "shared_edge_ids": [],
+      "shared_srlgs": []
+    },
+    "fault_replay": {
+      "cases": [
+        {
+          "srlg": "R1",
+          "failed_edge_ids": [
+            "e01",
+            "e04"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R2",
+          "failed_edge_ids": [
+            "e02"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R3",
+          "failed_edge_ids": [
+            "e03"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R4",
+          "failed_edge_ids": [
+            "e05"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R5",
+          "failed_edge_ids": [
+            "e06"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R6",
+          "failed_edge_ids": [
+            "e07",
+            "e12"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R7",
+          "failed_edge_ids": [
+            "e08",
+            "e13"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R8",
+          "failed_edge_ids": [
+            "e09",
+            "e11"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R9",
+          "failed_edge_ids": [
+            "e10"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R10",
+          "failed_edge_ids": [
+            "e14"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R11",
+          "failed_edge_ids": [
+            "e15"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R12",
+          "failed_edge_ids": [
+            "e16"
+          ],
+          "route_survives": [
+            true,
+            true
+          ],
+          "surviving_routes": [
+            0,
+            1
+          ],
+          "service_survives": true
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "protected_all_srlgs": true,
+      "relevant_passed": 6,
+      "relevant_total": 6
+    },
+    "audit": {
+      "routes": [
+        {
+          "route_index": 0,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "B",
+              "D",
+              "H"
+            ],
+            "edge_ids": [
+              "e01",
+              "e02",
+              "e03"
+            ],
+            "latency_ms": 6.0,
+            "bottleneck_mbps": 3000,
+            "srlgs": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "hops": 3
+          }
+        },
+        {
+          "route_index": 1,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "G",
+              "E",
+              "H"
+            ],
+            "edge_ids": [
+              "e07",
+              "e13",
+              "e06"
+            ],
+            "latency_ms": 7.4,
+            "bottleneck_mbps": 1500,
+            "srlgs": [
+              "R5",
+              "R6",
+              "R7"
+            ],
+            "hops": 3
+          }
+        }
+      ],
+      "constraints_ok": true,
+      "same_endpoints": true,
+      "shared_edge_ids": [],
+      "shared_srlgs": [],
+      "edge_disjoint": true,
+      "srlg_disjoint": true,
+      "fault_replay": {
+        "cases": [
+          {
+            "srlg": "R1",
+            "failed_edge_ids": [
+              "e01",
+              "e04"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R2",
+            "failed_edge_ids": [
+              "e02"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R3",
+            "failed_edge_ids": [
+              "e03"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R4",
+            "failed_edge_ids": [
+              "e05"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R5",
+            "failed_edge_ids": [
+              "e06"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R6",
+            "failed_edge_ids": [
+              "e07",
+              "e12"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R7",
+            "failed_edge_ids": [
+              "e08",
+              "e13"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R8",
+            "failed_edge_ids": [
+              "e09",
+              "e11"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R9",
+            "failed_edge_ids": [
+              "e10"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R10",
+            "failed_edge_ids": [
+              "e14"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R11",
+            "failed_edge_ids": [
+              "e15"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R12",
+            "failed_edge_ids": [
+              "e16"
+            ],
+            "route_survives": [
+              true,
+              true
+            ],
+            "surviving_routes": [
+              0,
+              1
+            ],
+            "service_survives": true
+          }
+        ],
+        "passed": 12,
+        "total": 12,
+        "protected_all_srlgs": true,
+        "relevant_passed": 6,
+        "relevant_total": 6
+      }
+    }
+  }
+}

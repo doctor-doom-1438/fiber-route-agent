@@ -1,0 +1,4 @@
+﻿strategy,requests,delivered,fully_protected,delivery_rate,protected_per_request,protected_per_delivered,false_protected_if_called_protection,all_srlg_replays_passed,all_srlg_replays_total,relevant_replays_passed,relevant_replays_total,median_solve_ms
+shortest_two,700,423,244,0.6042857142857143,0.3485714285714286,0.5768321513002365,179,4852,5076,1147,1371,0.43945
+edge_disjoint,700,406,299,0.58,0.42714285714285716,0.7364532019704434,107,4765,4872,1302,1409,0.41490000000000005
+srlg_disjoint,700,375,375,0.5357142857142857,0.5357142857142857,1.0,0,4500,4500,1414,1414,0.40580000000000005

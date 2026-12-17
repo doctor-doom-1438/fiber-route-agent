@@ -1,0 +1,13 @@
+﻿strategy,failure_code,count
+shortest_two,bandwidth_infeasible,175
+shortest_two,insufficient_distinct_paths,70
+shortest_two,latency_infeasible,32
+edge_disjoint,bandwidth_infeasible,175
+edge_disjoint,insufficient_distinct_paths,70
+edge_disjoint,latency_infeasible,32
+edge_disjoint,no_edge_disjoint_pair,17
+srlg_disjoint,bandwidth_infeasible,175
+srlg_disjoint,insufficient_distinct_paths,70
+srlg_disjoint,latency_infeasible,32
+srlg_disjoint,no_edge_disjoint_pair,17
+srlg_disjoint,no_srlg_disjoint_pair,31

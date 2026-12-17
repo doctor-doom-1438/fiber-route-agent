@@ -1,0 +1,229 @@
+{
+  "n": 24,
+  "strict_correct": 20,
+  "failed": [
+    "H05",
+    "H09",
+    "H10",
+    "H11"
+  ],
+  "definition": "Six-field match, objective when specified by independent labels, and corresponding result. Clarifications require no solver output.",
+  "records": [
+    {
+      "id": "H01",
+      "action": "audit",
+      "intent_match": true,
+      "gold_objective": "min_max",
+      "selected_objective": "min_max",
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H02",
+      "action": "clarify",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H03",
+      "action": "fail",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H04",
+      "action": "plan",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H05",
+      "action": "audit",
+      "intent_match": true,
+      "gold_objective": "min_sum",
+      "selected_objective": "min_max",
+      "result_match": true,
+      "strict_match": false
+    },
+    {
+      "id": "H06",
+      "action": "fail",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H07",
+      "action": "plan",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H08",
+      "action": "clarify",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H09",
+      "action": "audit",
+      "intent_match": false,
+      "gold_objective": "min_sum",
+      "selected_objective": null,
+      "result_match": false,
+      "strict_match": false
+    },
+    {
+      "id": "H10",
+      "action": "plan",
+      "intent_match": false,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": false,
+      "strict_match": false
+    },
+    {
+      "id": "H11",
+      "action": "fail",
+      "intent_match": false,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": false,
+      "strict_match": false
+    },
+    {
+      "id": "H12",
+      "action": "clarify",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H13",
+      "action": "audit",
+      "intent_match": true,
+      "gold_objective": "min_max",
+      "selected_objective": "min_max",
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H14",
+      "action": "plan",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H15",
+      "action": "clarify",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H16",
+      "action": "fail",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H17",
+      "action": "audit",
+      "intent_match": true,
+      "gold_objective": "min_max",
+      "selected_objective": "min_max",
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H18",
+      "action": "plan",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H19",
+      "action": "clarify",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H20",
+      "action": "fail",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H21",
+      "action": "plan",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H22",
+      "action": "audit",
+      "intent_match": true,
+      "gold_objective": "min_max",
+      "selected_objective": "min_max",
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H23",
+      "action": "fail",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    },
+    {
+      "id": "H24",
+      "action": "clarify",
+      "intent_match": true,
+      "gold_objective": null,
+      "selected_objective": null,
+      "result_match": true,
+      "strict_match": true
+    }
+  ]
+}

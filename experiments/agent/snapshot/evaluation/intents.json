@@ -1,0 +1,434 @@
+[
+  {
+    "id": "T01",
+    "query": "实验楼到灾备中心的双路基线按不重边、总时延最小选取。业务1.25Gbps，单程每路不超过9毫秒，请检查物理管道是否也分离。",
+    "expected": {
+      "action": "audit",
+      "src": "E",
+      "dst": "H",
+      "bw": 1250,
+      "limit": 9,
+      "risk": null
+    }
+  },
+  {
+    "id": "T02",
+    "query": "计算中心到北区，带宽0.75 Gbps，每路单向时延上限8ms。请检查最低时延的链路不相交基线，确认它是否真正异管道。",
+    "expected": {
+      "action": "audit",
+      "src": "C",
+      "dst": "F",
+      "bw": 750,
+      "limit": 8,
+      "risk": null
+    }
+  },
+  {
+    "id": "T03",
+    "query": "北区到东区这项450Mbps业务，每路单程最多10ms。有人说最短的两条不共链路路径就是可靠保护，请审计该最低总时延基线是否共管道。",
+    "expected": {
+      "action": "audit",
+      "src": "F",
+      "dst": "D",
+      "bw": 450,
+      "limit": 10,
+      "risk": null
+    }
+  },
+  {
+    "id": "T04",
+    "query": "图书馆至实验楼的需求是250 Mbps，单程每条不得超过6毫秒。核查只要求不重边的最低总时延方案，有没有共同管道风险。",
+    "expected": {
+      "action": "audit",
+      "src": "B",
+      "dst": "E",
+      "bw": 250,
+      "limit": 6,
+      "risk": null
+    }
+  },
+  {
+    "id": "T05",
+    "query": "校本部→东区，两条保护路径都要支持2 GBPS，单程各≤9 ms。尽量选低时延组合，但不允许共享管道。",
+    "expected": {
+      "action": "plan",
+      "src": "A",
+      "dst": "D",
+      "bw": 2000,
+      "limit": 9,
+      "risk": null
+    }
+  },
+  {
+    "id": "T06",
+    "query": "请为校本部到灾备中心设计主备两条光纤路由，每条至少1 Gbps，单程时延各不超过5毫秒，主备不能共用管道。",
+    "expected": {
+      "action": "plan",
+      "src": "A",
+      "dst": "H",
+      "bw": 1000,
+      "limit": 5,
+      "risk": null
+    }
+  },
+  {
+    "id": "T07",
+    "query": "我要演练而不是重新规划：实验楼到图书馆，300Mbps，每路单程至多5ms，R6管道出故障后保护方案还能否承载业务？",
+    "expected": {
+      "action": "fail",
+      "src": "E",
+      "dst": "B",
+      "bw": 300,
+      "limit": 5,
+      "risk": "R6"
+    }
+  },
+  {
+    "id": "T08",
+    "query": "图书馆至计算中心的需求是400 Mbps、每路单程最多6毫秒。现在R2发生整段管道故障，请分析保护方案剩余的可用路由。",
+    "expected": {
+      "action": "fail",
+      "src": "B",
+      "dst": "C",
+      "bw": 400,
+      "limit": 6,
+      "risk": "R2"
+    }
+  },
+  {
+    "id": "T09",
+    "query": "请设计A到H的异管道主备路由，每条单程不超过5ms。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T10",
+    "query": "我要的不是现有方案审计。请直接为实验楼到图书馆规划保护双路，由不同管道承载250Mbps，每条单程不超过3.5毫秒。",
+    "expected": {
+      "action": "plan",
+      "src": "E",
+      "dst": "B",
+      "bw": 250,
+      "limit": 3.5,
+      "risk": null
+    }
+  },
+  {
+    "id": "T11",
+    "query": "西区→校本部，80Mbps，每条单向路径上限4ms。请只核查最低时延链路分离基线的共享管道情况。",
+    "expected": {
+      "action": "audit",
+      "src": "G",
+      "dst": "A",
+      "bw": 80,
+      "limit": 4,
+      "risk": null
+    }
+  },
+  {
+    "id": "T12",
+    "query": "帮我写一个Python程序，计算学生期末成绩的平均数，并画柱状图。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T13",
+    "query": "计算中心到实验楼需要500Mbps的异管道双路由，请给方案。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T14",
+    "query": "校本部到灾备中心，带宽1000Mbps，保护路由每条单程不超过5ms。假设R1管道被挖断，请推演这套异管道保护方案会怎样。",
+    "expected": {
+      "action": "fail",
+      "src": "A",
+      "dst": "H",
+      "bw": 1000,
+      "limit": 5,
+      "risk": "R1"
+    }
+  },
+  {
+    "id": "T15",
+    "query": "帮我查东区到西区的基线方案：600兆比特每秒、单程每路≤7.5毫秒，只按链路分离并最小化总时延选两路。我要知道它们是否经过同一根管道。",
+    "expected": {
+      "action": "audit",
+      "src": "D",
+      "dst": "G",
+      "bw": 600,
+      "limit": 7.5,
+      "risk": null
+    }
+  },
+  {
+    "id": "T16",
+    "query": "H到B需要1 GBPS，每条单程最多0.006秒。请审查链路分离的最小总时延双路基线是否存在共管道隐患，不重新设计保护方案。",
+    "expected": {
+      "action": "audit",
+      "src": "H",
+      "dst": "B",
+      "bw": 1000,
+      "limit": 6,
+      "risk": null
+    }
+  },
+  {
+    "id": "T17",
+    "query": "给北区至西区安排一对备用保护路径，各路能承载300兆比特每秒，单程各不超过8毫秒，不能因同一管道被挖断而一起掉线。",
+    "expected": {
+      "action": "plan",
+      "src": "F",
+      "dst": "G",
+      "bw": 300,
+      "limit": 8,
+      "risk": null
+    }
+  },
+  {
+    "id": "T18",
+    "query": "请规划北区到西区的异管道双路，带宽100Mbps，每条单程时延上限1000001毫秒。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T19",
+    "query": "从西区到计算中心，750Mbps，单程每条路不超过8ms。假设第十二号管道（R12）遭到破坏，模拟双路保护能否维持。",
+    "expected": {
+      "action": "fail",
+      "src": "G",
+      "dst": "C",
+      "bw": 750,
+      "limit": 8,
+      "risk": "R12"
+    }
+  },
+  {
+    "id": "T20",
+    "query": "图书馆和计算中心之间需要双路由保护，带宽800 Mbps，每路单程上限4.5 ms，请确保两路走不同管道。",
+    "expected": {
+      "action": "plan",
+      "src": "B",
+      "dst": "C",
+      "bw": 800,
+      "limit": 4.5,
+      "risk": null
+    }
+  },
+  {
+    "id": "T21",
+    "query": "校本部到灾备中心，1000Mbps、每路单程最多5ms。请审计总时延最小的链路分离双路由基线，看看两路是否仍共用管道。",
+    "expected": {
+      "action": "audit",
+      "src": "A",
+      "dst": "H",
+      "bw": 1000,
+      "limit": 5,
+      "risk": null
+    }
+  },
+  {
+    "id": "T22",
+    "query": "从校本部出发设计两条不同管道的光纤路径，业务500Mbps，单程每路不超过6毫秒。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T23",
+    "query": "灾备中心到北区要求500 Mbps，每路单向时延最多7.5毫秒。请推演管道R10停止服务后的保护情况。",
+    "expected": {
+      "action": "fail",
+      "src": "H",
+      "dst": "F",
+      "bw": 500,
+      "limit": 7.5,
+      "risk": "R10"
+    }
+  },
+  {
+    "id": "T24",
+    "query": "西区到计算中心申请1000000 Mbps专线，每条路由单程最多20ms。请按这个合法业务需求寻找异管道双路由；即使当前拓扑无法满足，也应给出求解结论。",
+    "expected": {
+      "action": "plan",
+      "src": "G",
+      "dst": "C",
+      "bw": 1000000,
+      "limit": 20,
+      "risk": null
+    }
+  },
+  {
+    "id": "T25",
+    "query": "图书馆要连东区或者实验楼，目的端还没有定，带宽300Mbps，每路单程6ms以内。先给我两条异管道路径。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T26",
+    "query": "东区到实验楼要开通1.5Gbps专线；请给两条相互避开管道的路径，每条单向时延都控制在7ms以内。",
+    "expected": {
+      "action": "plan",
+      "src": "D",
+      "dst": "E",
+      "bw": 1500,
+      "limit": 7,
+      "risk": null
+    }
+  },
+  {
+    "id": "T27",
+    "query": "校本部到灾备中心，1000Mbps，每路单程5ms以内。请模拟某条管道断裂后保护方案的表现，具体管道还没确定。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T28",
+    "query": "校本部与东区之间按2Gbps、每条单程不高于10ms的条件配置保护双路。若R8管道断裂，请检查受影响路径及存活路径。",
+    "expected": {
+      "action": "fail",
+      "src": "A",
+      "dst": "D",
+      "bw": 2000,
+      "limit": 10,
+      "risk": "R8"
+    }
+  },
+  {
+    "id": "T29",
+    "query": "源端C、目的端H，业务600Mbps，任一条路由的单程时延最多6ms。请规划两条异管道保护路由。",
+    "expected": {
+      "action": "plan",
+      "src": "C",
+      "dst": "H",
+      "bw": 600,
+      "limit": 6,
+      "risk": null
+    }
+  },
+  {
+    "id": "T30",
+    "query": "对东区到实验楼的保护方案做一次演练：1.5Gbps，每条单向时延≤8ms。管道R3失效时，业务还能靠哪条路保持？",
+    "expected": {
+      "action": "fail",
+      "src": "D",
+      "dst": "E",
+      "bw": 1500,
+      "limit": 8,
+      "risk": "R3"
+    }
+  },
+  {
+    "id": "T31",
+    "query": "请为校本部A到南区J设计保护双路，带宽500Mbps，每条单程最多8ms，要求不同管道。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T32",
+    "query": "北区到西区，业务200兆比特每秒，单程每路限7毫秒。请模拟R4管道完全不可用对保护双路的影响。",
+    "expected": {
+      "action": "fail",
+      "src": "F",
+      "dst": "G",
+      "bw": 200,
+      "limit": 7,
+      "risk": "R4"
+    }
+  },
+  {
+    "id": "T33",
+    "query": "不要做故障推演。我要检查B到C、500Mbps、每路单程限5毫秒的最低总时延链路分离方案，判断两路管道是否有交集。",
+    "expected": {
+      "action": "audit",
+      "src": "B",
+      "dst": "C",
+      "bw": 500,
+      "limit": 5,
+      "risk": null
+    }
+  },
+  {
+    "id": "T34",
+    "query": "校本部到灾备中心规划双路保护，每条带宽0Mbps、单程5ms以内，两路不能共管道。",
+    "expected": {
+      "action": "clarify",
+      "src": null,
+      "dst": null,
+      "bw": null,
+      "limit": null,
+      "risk": null
+    }
+  },
+  {
+    "id": "T35",
+    "query": "从灾备中心连到北区，带宽按1.25Gbps算，两条路的单向时延分别不得高于10毫秒。请设计具有管道级隔离的主备方案。",
+    "expected": {
+      "action": "plan",
+      "src": "H",
+      "dst": "F",
+      "bw": 1250,
+      "limit": 10,
+      "risk": null
+    }
+  },
+  {
+    "id": "T36",
+    "query": "C到H这项0.8 Gbps业务，每条路由单程上限0.009秒。假设R5内所有光纤同时断开，推演原保护方案的结果。",
+    "expected": {
+      "action": "fail",
+      "src": "C",
+      "dst": "H",
+      "bw": 800,
+      "limit": 9,
+      "risk": "R5"
+    }
+  }
+]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafbfc">
+  <title>纤路 · 校园光纤双路由保护规划</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="纤路首页">
+      <svg viewBox="0 0 44 35" aria-hidden="true"><path d="M4 25 14 7h16l10 18"/><path d="M4 25h10L30 7h10"/><circle cx="4" cy="25" r="3"/><circle cx="40" cy="7" r="3"/></svg>
+      <strong>纤路</strong><span>校园光纤双路由保护规划</span>
+    </a>
+    <div class="header-right"><span class="local-mark">LOCAL WORKSPACE</span><span id="model-status" class="model-status"><i></i>正在连接本地模型</span></div>
+  </header>
+
+  <main class="workspace">
+    <aside class="control-panel" aria-label="规划输入">
+      <div class="section-eyebrow">规划工作台 <span>01 / INPUT</span></div>
+      <h1>校园专线保护规划</h1>
+      <p class="intro">规划两条光纤路径，并检查共享管道失效后业务能否继续。</p>
+      <div class="input-tabs" role="tablist" aria-label="输入方式">
+        <button id="tab-language" class="active" role="tab" aria-selected="true" aria-controls="language-form">自然语言</button>
+        <button id="tab-manual" role="tab" aria-selected="false" aria-controls="manual-form">直接填参数</button>
+      </div>
+      <form id="language-form" role="tabpanel" aria-labelledby="tab-language">
+        <label class="field-label" for="query">描述本次任务</label>
+        <textarea id="query" rows="5" maxlength="500" required placeholder="例如：请规划从校本部到灾备中心的双路由，带宽1000 Mbps，每条时延不超过10 ms。">请规划从校本部到灾备中心的双路由，带宽1000 Mbps，每条时延不超过10 ms。</textarea>
+        <div class="query-meta"><span>规划 / 核查 / 故障推演</span><span id="query-count">0 / 500</span></div>
+        <button class="primary-button" type="submit" id="ask-button"><span>开始规划</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
+        <div class="examples"><span class="field-label">快速带入示例</span>
+          <button type="button" data-example="plan"><span>01</span>规划校本部 → 灾备中心 <b>↗</b></button>
+          <button type="button" data-example="audit"><span>02</span>核查链路分离是否足够 <b>↗</b></button>
+          <button type="button" data-example="fail"><span>03</span>推演中心共享管道失效 <b>↗</b></button>
+          <button type="button" data-example="infeasible"><span>04</span>收紧时延，检查可行边界 <b>↗</b></button>
+        </div>
+      </form>
+      <form id="manual-form" class="hidden" role="tabpanel" aria-labelledby="tab-manual">
+        <label class="field-label" for="action">任务</label>
+        <select id="action"><option value="plan">规划 · 共享风险分离双路由</option><option value="audit">核查 · 最低时延链路分离方案</option><option value="fail">推演 · 指定共享风险组失效</option></select>
+        <div class="form-grid"><div><label class="field-label" for="src">起点</label><select id="src" required aria-label="起点站点"></select></div><div class="swap-wrap"><button type="button" id="swap" title="交换起终点" aria-label="交换起终点">⇄</button></div><div><label class="field-label" for="dst">终点</label><select id="dst" required aria-label="终点站点"></select></div></div>
+        <div class="form-grid two"><div><label class="field-label" for="bw">最小带宽 <span>Mbps</span></label><input id="bw" type="number" min="1" max="1000000" step="1" value="1000" required></div><div><label class="field-label" for="limit">每条时延上限 <span>ms</span></label><input id="limit" type="number" min="0.001" max="10000" step="any" value="10" required></div></div>
+        <div id="risk-field" class="hidden"><label class="field-label" for="risk">失效风险组</label><select id="risk"></select></div>
+        <button class="primary-button" type="submit" id="solve-button"><span>运行求解器</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button>
+        <p class="form-note">直接调用确定性算法，无需大模型在线。参数单位和约束与自然语言模式相同。</p>
+      </form>
+      <div id="request-state" class="request-state hidden" role="status" aria-live="polite"><span class="spinner"></span><div><strong id="request-title">正在处理</strong><p id="request-detail">正在解析需求并运行规划工具…</p></div><button type="button" id="cancel-request" aria-label="取消请求">取消</button></div>
+      <div id="message" class="message hidden" role="status" aria-live="polite"></div>
+      <section id="intent-section" class="intent-section hidden"><div class="section-eyebrow">已解析需求</div><dl id="intent-fields"></dl></section>
+      <div class="control-footer"><strong>物理保护判定</strong><p>不共用链路，不代表不共用管道。图中的风险组表示可能同时失效的物理资源。</p></div>
+    </aside>
+
+    <div class="analysis-panel">
+      <section class="network-section" aria-labelledby="network-title">
+        <div class="section-heading"><div><div class="section-eyebrow">PHYSICAL NETWORK <span id="topology-count"></span></div><h2 id="network-title">校园物理拓扑</h2></div><div class="network-tools"><label class="check-toggle"><input type="checkbox" id="show-labels" checked><span>链路参数</span></label><button class="text-button" id="reset-view" type="button">恢复全网</button><button class="icon-button" id="fullscreen" type="button" title="放大拓扑" aria-label="放大拓扑"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button></div></div>
+        <div id="plan-banner" class="plan-banner neutral"><span class="banner-symbol">—</span><div><strong id="banner-title">等待规划需求</strong><p id="banner-detail">提交任务后，将在已加载拓扑上展示主备路径与物理风险核查结果。</p></div><span id="banner-metric"></span></div>
+        <div id="graph-container" class="graph-container">
+          <div id="graph-loading" class="graph-loading"><span class="spinner"></span><span>正在加载物理拓扑</span></div>
+          <svg id="network-graph" role="img" aria-label="校园光纤物理拓扑图"></svg>
+          <div id="graph-tooltip" class="graph-tooltip hidden" role="tooltip"></div>
+          <div class="graph-legend"><span><i class="line primary"></i>主路由</span><span><i class="line backup"></i>备路由</span><span><i class="line base"></i>物理链路</span><span><i class="line failed"></i>失效链路</span></div>
+        </div>
+        <div id="graph-risk-strip" class="graph-risk-strip hidden" aria-label="快速故障回放"><span>故障回放</span><div id="graph-risk-buttons"></div></div>
+        <div class="graph-caption"><span id="graph-context">教学合成拓扑。点选链路可查看带宽、时延和所属共享风险组。</span><span id="selection-clear" class="hidden"><button type="button" class="text-button">清除选择</button></span></div>
+        <div id="edge-inspector" class="edge-inspector hidden"></div>
+      </section>
+
+      <section id="results-section" class="results-section" aria-labelledby="results-title">
+        <div class="results-header"><div><div class="section-eyebrow">VERIFICATION <span id="run-label"></span></div><h2 id="results-title">方案与保护核查</h2></div><div class="export-tools"><button type="button" id="export-json" disabled>导出 JSON</button><button type="button" id="print-report" disabled>打印报告</button></div></div>
+        <div id="result-empty" class="empty-state"><svg viewBox="0 0 70 45" aria-hidden="true"><path d="M8 23 26 8h19l17 15M8 23l18 15h19l17-15"/><circle cx="8" cy="23" r="4"/><circle cx="62" cy="23" r="4"/></svg><div><h3>同一组约束，比较不同保护策略</h3><p>路径结果、共享风险和逐组故障回放会在此显示。</p></div></div>
+        <div id="result-content" class="hidden">
+          <div id="strategy-switch" class="strategy-switch" aria-label="方案策略比较"></div>
+          <div id="answer-section" class="answer-section"><p id="answer"></p></div>
+          <div class="result-tabs" role="tablist" aria-label="结果视图"><button role="tab" id="tab-paths" aria-selected="true" aria-controls="paths-panel" class="active" data-panel="paths">路由明细</button><button role="tab" id="tab-replay" aria-selected="false" aria-controls="replay-panel" data-panel="replay">风险失效回放 <span id="replay-count"></span></button><button role="tab" id="tab-trace" aria-selected="false" aria-controls="trace-panel" data-panel="trace">算法与执行记录</button></div>
+          <div id="paths-panel" class="result-panel" role="tabpanel" aria-labelledby="tab-paths"><div id="route-list"></div><div id="shared-risk-note"></div></div>
+          <div id="replay-panel" class="result-panel hidden" role="tabpanel" aria-labelledby="tab-replay"><div class="replay-toolbar"><div><h3>逐风险组失效验证</h3><p>每次使一个风险组的全部链路失效，检查至少一条路由是否存活。</p></div><div class="playback-controls"><button id="prev-risk" type="button" title="上一组" aria-label="上一风险组">‹</button><button id="play-replay" type="button">自动回放</button><button id="next-risk" type="button" title="下一组" aria-label="下一风险组">›</button></div></div><div id="risk-list" class="risk-list"></div><div id="replay-detail" class="replay-detail"></div></div>
+          <div id="trace-panel" class="result-panel hidden" role="tabpanel" aria-labelledby="tab-trace"><div id="run-metadata" class="run-metadata"></div><ol id="trace-list" class="trace-list"></ol><details id="diagnostics"><summary>查看求解器诊断数据</summary><pre id="diagnostics-data"></pre></details></div>
+        </div>
+      </section>
+      <footer class="workspace-footer"><span>纤路 · 光纤网络保护规划实验系统</span><span>结果来自本地模型与确定性工具；以当前拓扑和约束为边界。</span></footer>
+    </div>
+  </main>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

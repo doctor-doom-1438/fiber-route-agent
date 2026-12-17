@@ -1,0 +1,683 @@
+{
+  "scope": "Separate synthetic regression fixture, not the frozen campus network.",
+  "topology": {
+    "metadata": {
+      "origin": "hand-constructed objective regression fixture"
+    },
+    "nodes": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      },
+      {
+        "id": "D"
+      },
+      {
+        "id": "E"
+      },
+      {
+        "id": "H"
+      }
+    ],
+    "srlgs": [
+      {
+        "id": "R1"
+      },
+      {
+        "id": "R2"
+      },
+      {
+        "id": "R3"
+      },
+      {
+        "id": "R4"
+      }
+    ],
+    "edges": [
+      {
+        "id": "AB",
+        "source": "A",
+        "target": "B",
+        "latency_ms": 0.5,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R1",
+          "R2"
+        ]
+      },
+      {
+        "id": "BH",
+        "source": "B",
+        "target": "H",
+        "latency_ms": 0.5,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R1",
+          "R2"
+        ]
+      },
+      {
+        "id": "AC",
+        "source": "A",
+        "target": "C",
+        "latency_ms": 2.0,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "CH",
+        "source": "C",
+        "target": "H",
+        "latency_ms": 2.0,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R3",
+          "R4"
+        ]
+      },
+      {
+        "id": "AD",
+        "source": "A",
+        "target": "D",
+        "latency_ms": 1.5,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R1",
+          "R3"
+        ]
+      },
+      {
+        "id": "DH",
+        "source": "D",
+        "target": "H",
+        "latency_ms": 1.5,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R1",
+          "R3"
+        ]
+      },
+      {
+        "id": "AE",
+        "source": "A",
+        "target": "E",
+        "latency_ms": 1.5,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R2",
+          "R4"
+        ]
+      },
+      {
+        "id": "EH",
+        "source": "E",
+        "target": "H",
+        "latency_ms": 1.5,
+        "bandwidth_mbps": 1000,
+        "srlgs": [
+          "R2",
+          "R4"
+        ]
+      }
+    ]
+  },
+  "min_max": {
+    "status": "ok",
+    "failure_code": null,
+    "message": "已找到满足该策略约束的最优路径对",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 10,
+      "failed_srlgs": []
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [
+      {
+        "nodes": [
+          "A",
+          "D",
+          "H"
+        ],
+        "edge_ids": [
+          "AD",
+          "DH"
+        ],
+        "latency_ms": 3.0,
+        "bottleneck_mbps": 1000,
+        "srlgs": [
+          "R1",
+          "R3"
+        ],
+        "hops": 2
+      },
+      {
+        "nodes": [
+          "A",
+          "E",
+          "H"
+        ],
+        "edge_ids": [
+          "AE",
+          "EH"
+        ],
+        "latency_ms": 3.0,
+        "bottleneck_mbps": 1000,
+        "srlgs": [
+          "R2",
+          "R4"
+        ],
+        "hops": 2
+      }
+    ],
+    "objective": {
+      "max_latency_ms": 3.0,
+      "total_latency_ms": 6.0,
+      "total_hops": 4
+    },
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 4,
+      "feasible_pair_count": 2,
+      "edge_disjoint_pair_count": 6,
+      "shared_edge_ids": [],
+      "shared_srlgs": []
+    },
+    "fault_replay": {
+      "cases": [
+        {
+          "srlg": "R1",
+          "failed_edge_ids": [
+            "AB",
+            "AD",
+            "BH",
+            "DH"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R2",
+          "failed_edge_ids": [
+            "AB",
+            "AE",
+            "BH",
+            "EH"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R3",
+          "failed_edge_ids": [
+            "AC",
+            "AD",
+            "CH",
+            "DH"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R4",
+          "failed_edge_ids": [
+            "AC",
+            "AE",
+            "CH",
+            "EH"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        }
+      ],
+      "passed": 4,
+      "total": 4,
+      "protected_all_srlgs": true,
+      "relevant_passed": 4,
+      "relevant_total": 4
+    },
+    "audit": {
+      "routes": [
+        {
+          "route_index": 0,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "D",
+              "H"
+            ],
+            "edge_ids": [
+              "AD",
+              "DH"
+            ],
+            "latency_ms": 3.0,
+            "bottleneck_mbps": 1000,
+            "srlgs": [
+              "R1",
+              "R3"
+            ],
+            "hops": 2
+          }
+        },
+        {
+          "route_index": 1,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "E",
+              "H"
+            ],
+            "edge_ids": [
+              "AE",
+              "EH"
+            ],
+            "latency_ms": 3.0,
+            "bottleneck_mbps": 1000,
+            "srlgs": [
+              "R2",
+              "R4"
+            ],
+            "hops": 2
+          }
+        }
+      ],
+      "constraints_ok": true,
+      "same_endpoints": true,
+      "shared_edge_ids": [],
+      "shared_srlgs": [],
+      "edge_disjoint": true,
+      "srlg_disjoint": true,
+      "fault_replay": {
+        "cases": [
+          {
+            "srlg": "R1",
+            "failed_edge_ids": [
+              "AB",
+              "AD",
+              "BH",
+              "DH"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R2",
+            "failed_edge_ids": [
+              "AB",
+              "AE",
+              "BH",
+              "EH"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R3",
+            "failed_edge_ids": [
+              "AC",
+              "AD",
+              "CH",
+              "DH"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R4",
+            "failed_edge_ids": [
+              "AC",
+              "AE",
+              "CH",
+              "EH"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          }
+        ],
+        "passed": 4,
+        "total": 4,
+        "protected_all_srlgs": true,
+        "relevant_passed": 4,
+        "relevant_total": 4
+      }
+    }
+  },
+  "min_sum": {
+    "status": "ok",
+    "failure_code": null,
+    "message": "已找到满足该策略约束的最小总时延路径对",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 10,
+      "failed_srlgs": []
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [
+      {
+        "nodes": [
+          "A",
+          "B",
+          "H"
+        ],
+        "edge_ids": [
+          "AB",
+          "BH"
+        ],
+        "latency_ms": 1.0,
+        "bottleneck_mbps": 1000,
+        "srlgs": [
+          "R1",
+          "R2"
+        ],
+        "hops": 2
+      },
+      {
+        "nodes": [
+          "A",
+          "C",
+          "H"
+        ],
+        "edge_ids": [
+          "AC",
+          "CH"
+        ],
+        "latency_ms": 4.0,
+        "bottleneck_mbps": 1000,
+        "srlgs": [
+          "R3",
+          "R4"
+        ],
+        "hops": 2
+      }
+    ],
+    "objective": {
+      "max_latency_ms": 4.0,
+      "total_latency_ms": 5.0,
+      "total_hops": 4
+    },
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 4,
+      "feasible_pair_count": 2,
+      "edge_disjoint_pair_count": 6,
+      "shared_edge_ids": [],
+      "shared_srlgs": []
+    },
+    "fault_replay": {
+      "cases": [
+        {
+          "srlg": "R1",
+          "failed_edge_ids": [
+            "AB",
+            "AD",
+            "BH",
+            "DH"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R2",
+          "failed_edge_ids": [
+            "AB",
+            "AE",
+            "BH",
+            "EH"
+          ],
+          "route_survives": [
+            false,
+            true
+          ],
+          "surviving_routes": [
+            1
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R3",
+          "failed_edge_ids": [
+            "AC",
+            "AD",
+            "CH",
+            "DH"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        },
+        {
+          "srlg": "R4",
+          "failed_edge_ids": [
+            "AC",
+            "AE",
+            "CH",
+            "EH"
+          ],
+          "route_survives": [
+            true,
+            false
+          ],
+          "surviving_routes": [
+            0
+          ],
+          "service_survives": true
+        }
+      ],
+      "passed": 4,
+      "total": 4,
+      "protected_all_srlgs": true,
+      "relevant_passed": 4,
+      "relevant_total": 4
+    },
+    "audit": {
+      "routes": [
+        {
+          "route_index": 0,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "B",
+              "H"
+            ],
+            "edge_ids": [
+              "AB",
+              "BH"
+            ],
+            "latency_ms": 1.0,
+            "bottleneck_mbps": 1000,
+            "srlgs": [
+              "R1",
+              "R2"
+            ],
+            "hops": 2
+          }
+        },
+        {
+          "route_index": 1,
+          "valid": true,
+          "errors": [],
+          "computed": {
+            "nodes": [
+              "A",
+              "C",
+              "H"
+            ],
+            "edge_ids": [
+              "AC",
+              "CH"
+            ],
+            "latency_ms": 4.0,
+            "bottleneck_mbps": 1000,
+            "srlgs": [
+              "R3",
+              "R4"
+            ],
+            "hops": 2
+          }
+        }
+      ],
+      "constraints_ok": true,
+      "same_endpoints": true,
+      "shared_edge_ids": [],
+      "shared_srlgs": [],
+      "edge_disjoint": true,
+      "srlg_disjoint": true,
+      "fault_replay": {
+        "cases": [
+          {
+            "srlg": "R1",
+            "failed_edge_ids": [
+              "AB",
+              "AD",
+              "BH",
+              "DH"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R2",
+            "failed_edge_ids": [
+              "AB",
+              "AE",
+              "BH",
+              "EH"
+            ],
+            "route_survives": [
+              false,
+              true
+            ],
+            "surviving_routes": [
+              1
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R3",
+            "failed_edge_ids": [
+              "AC",
+              "AD",
+              "CH",
+              "DH"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          },
+          {
+            "srlg": "R4",
+            "failed_edge_ids": [
+              "AC",
+              "AE",
+              "CH",
+              "EH"
+            ],
+            "route_survives": [
+              true,
+              false
+            ],
+            "surviving_routes": [
+              0
+            ],
+            "service_survives": true
+          }
+        ],
+        "passed": 4,
+        "total": 4,
+        "protected_all_srlgs": true,
+        "relevant_passed": 4,
+        "relevant_total": 4
+      }
+    },
+    "objective_mode": "min_sum"
+  }
+}

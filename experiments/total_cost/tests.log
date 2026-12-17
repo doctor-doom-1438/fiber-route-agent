@@ -1,0 +1,10 @@
+test_crosscheck_against_independent_permutations (__main__.TotalCostTests.test_crosscheck_against_independent_permutations) ... ok
+test_failed_links_and_reversed_endpoints (__main__.TotalCostTests.test_failed_links_and_reversed_endpoints) ... ok
+test_failure_and_bad_request_contract (__main__.TotalCostTests.test_failure_and_bad_request_contract) ... ok
+test_objective_difference_fixture (__main__.TotalCostTests.test_objective_difference_fixture) ... ok
+test_typical_and_order_invariance (__main__.TotalCostTests.test_typical_and_order_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.289s
+
+OK

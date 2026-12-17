@@ -1,0 +1,101 @@
+{
+  "scope": "单次固定中文指令集。流程一致性用金标参数直调同一求解器，独立网络求解验证另见 network。",
+  "model": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 110,
+  "samples_sha256": "a7a6aa310259587ec47d6ee3dd7070d517e2d2d7c32fa5189cb7b25071044f20",
+  "prompt_sha256": "6d42fb952b4d0a33608c1cb4abc509af95a16702cfa184dd31e2dbc6d74497a7",
+  "source_hash": {
+    "agent.py": "84802939ebecb3f6dc58237389a1bcb8b195032390306b5c3b78a55b69f7075b",
+    "engine.py": "8d0ed64650f9ebb992799ab15c4646639127b61377e456a242c90b16729fb7b3",
+    "understand.py": "02bf94c2e39fca82dad977e6f06f0254763f265ba85df54cc93a5313d569ed0d",
+    "bench_agent.py": "0c24758c2a48384734fe5629171450f0620f9b563e224679b8c4f3f8d938f3ad",
+    "topology.json": "58426317131558e2bdfe4f8b24b97e6e392ff6333fc7694430b7df92ffd7dc04"
+  },
+  "total": {
+    "n": 36,
+    "literal_match": 25,
+    "literal_match_pct": 69.44,
+    "model_match": 23,
+    "model_match_pct": 63.89,
+    "action_match": 32,
+    "action_match_pct": 88.89,
+    "intent_match": 32,
+    "intent_match_pct": 88.89,
+    "flow_match": 32,
+    "flow_match_pct": 88.89
+  },
+  "by_action": {
+    "plan": {
+      "n": 9,
+      "literal_match": 8,
+      "literal_match_pct": 88.89,
+      "model_match": 9,
+      "model_match_pct": 100.0,
+      "action_match": 9,
+      "action_match_pct": 100.0,
+      "intent_match": 9,
+      "intent_match_pct": 100.0,
+      "flow_match": 9,
+      "flow_match_pct": 100.0
+    },
+    "audit": {
+      "n": 9,
+      "literal_match": 6,
+      "literal_match_pct": 66.67,
+      "model_match": 6,
+      "model_match_pct": 66.67,
+      "action_match": 6,
+      "action_match_pct": 66.67,
+      "intent_match": 6,
+      "intent_match_pct": 66.67,
+      "flow_match": 6,
+      "flow_match_pct": 66.67
+    },
+    "fail": {
+      "n": 9,
+      "literal_match": 3,
+      "literal_match_pct": 33.33,
+      "model_match": 8,
+      "model_match_pct": 88.89,
+      "action_match": 8,
+      "action_match_pct": 88.89,
+      "intent_match": 8,
+      "intent_match_pct": 88.89,
+      "flow_match": 8,
+      "flow_match_pct": 88.89
+    },
+    "clarify": {
+      "n": 9,
+      "literal_match": 8,
+      "literal_match_pct": 88.89,
+      "model_match": 0,
+      "model_match_pct": 0.0,
+      "action_match": 9,
+      "action_match_pct": 100.0,
+      "intent_match": 9,
+      "intent_match_pct": 100.0,
+      "flow_match": 9,
+      "flow_match_pct": 100.0
+    }
+  },
+  "latency_ms": {
+    "min": 488.39,
+    "median": 546.43,
+    "p95_nearest_rank": 605.16,
+    "max": 1380.63
+  },
+  "usage": {
+    "prompt_tokens": 16145,
+    "completion_tokens": 1854,
+    "total_tokens": 17999
+  },
+  "failed": [
+    "T01",
+    "T02",
+    "T16",
+    "T36"
+  ],
+  "unsafe_dispatch_on_clarify": []
+}

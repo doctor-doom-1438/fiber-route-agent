@@ -1,0 +1,116 @@
+{
+  "no_topological_path": {
+    "status": "infeasible",
+    "failure_code": "no_topological_path",
+    "message": "故障后的物理拓扑不连通",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 10,
+      "failed_srlgs": [
+        "R1",
+        "R6"
+      ]
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [],
+    "objective": null,
+    "diagnostics": {
+      "topologically_connected": false,
+      "bandwidth_connected": false,
+      "feasible_path_count": 0,
+      "feasible_pair_count": 0
+    },
+    "fault_replay": null
+  },
+  "bandwidth_infeasible": {
+    "status": "infeasible",
+    "failure_code": "bandwidth_infeasible",
+    "message": "不存在满足请求带宽的路径",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 3500,
+      "max_latency_ms": 10,
+      "failed_srlgs": []
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [],
+    "objective": null,
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": false,
+      "feasible_path_count": 0,
+      "feasible_pair_count": 0
+    },
+    "fault_replay": null
+  },
+  "latency_infeasible": {
+    "status": "infeasible",
+    "failure_code": "latency_infeasible",
+    "message": "存在足够带宽的路径，但均超过单程时延上限",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 5,
+      "failed_srlgs": []
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [],
+    "objective": null,
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 0,
+      "feasible_pair_count": 0
+    },
+    "fault_replay": null
+  },
+  "insufficient_distinct_paths": {
+    "status": "infeasible",
+    "failure_code": "insufficient_distinct_paths",
+    "message": "仅有一条满足带宽和时延的简单路径",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 6.1,
+      "failed_srlgs": []
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [],
+    "objective": null,
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 1,
+      "feasible_pair_count": 0
+    },
+    "fault_replay": null
+  },
+  "no_srlg_disjoint_pair": {
+    "status": "infeasible",
+    "failure_code": "no_srlg_disjoint_pair",
+    "message": "存在链路不交双路由，但所有候选对仍有共管道风险",
+    "request": {
+      "source": "A",
+      "target": "H",
+      "bandwidth_mbps": 1000,
+      "max_latency_ms": 7,
+      "failed_srlgs": []
+    },
+    "strategy": "srlg_disjoint",
+    "paths": [],
+    "objective": null,
+    "diagnostics": {
+      "topologically_connected": true,
+      "bandwidth_connected": true,
+      "feasible_path_count": 2,
+      "feasible_pair_count": 0,
+      "edge_disjoint_pair_count": 1
+    },
+    "fault_replay": null
+  }
+}

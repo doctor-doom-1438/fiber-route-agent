@@ -1,0 +1,4 @@
+﻿strategy,matched_requests,mean_max_latency_ms,mean_total_latency_ms,mean_total_hops
+shortest_two,375,4.665333333333334,7.857333333333333,3.96
+edge_disjoint,375,4.855466666666667,8.068266666666666,3.9306666666666668
+srlg_disjoint,375,5.1808,8.3936,4.034666666666666

@@ -1,0 +1,98 @@
+{
+  "scope": "Incomplete SRLG inventory stress test; not observed infrastructure defects or fault probabilities.",
+  "shared_groups": [
+    "R1",
+    "R6",
+    "R7",
+    "R8"
+  ],
+  "same_requests": 700,
+  "true_inventory_feasible": 375,
+  "scenarios": [
+    {
+      "scenario": "complete_inventory",
+      "split_groups": "",
+      "requests": 700,
+      "delivered": 375,
+      "actually_protected": 375,
+      "falsely_protected": 0,
+      "false_protection_per_delivered": 0.0,
+      "delivery_delta_vs_complete": 0,
+      "newly_delivered": 0,
+      "false_protection_on_previously_feasible": 0,
+      "protected_delta_vs_complete": 0
+    },
+    {
+      "scenario": "split_R1",
+      "split_groups": "R1",
+      "requests": 700,
+      "delivered": 391,
+      "actually_protected": 352,
+      "falsely_protected": 39,
+      "false_protection_per_delivered": 0.09974424552429667,
+      "delivery_delta_vs_complete": 16,
+      "newly_delivered": 16,
+      "false_protection_on_previously_feasible": 23,
+      "protected_delta_vs_complete": -23
+    },
+    {
+      "scenario": "split_R6",
+      "split_groups": "R6",
+      "requests": 700,
+      "delivered": 378,
+      "actually_protected": 363,
+      "falsely_protected": 15,
+      "false_protection_per_delivered": 0.03968253968253968,
+      "delivery_delta_vs_complete": 3,
+      "newly_delivered": 3,
+      "false_protection_on_previously_feasible": 12,
+      "protected_delta_vs_complete": -12
+    },
+    {
+      "scenario": "split_R7",
+      "split_groups": "R7",
+      "requests": 700,
+      "delivered": 380,
+      "actually_protected": 359,
+      "falsely_protected": 21,
+      "false_protection_per_delivered": 0.05526315789473684,
+      "delivery_delta_vs_complete": 5,
+      "newly_delivered": 5,
+      "false_protection_on_previously_feasible": 16,
+      "protected_delta_vs_complete": -16
+    },
+    {
+      "scenario": "split_R8",
+      "split_groups": "R8",
+      "requests": 700,
+      "delivered": 382,
+      "actually_protected": 350,
+      "falsely_protected": 32,
+      "false_protection_per_delivered": 0.08376963350785341,
+      "delivery_delta_vs_complete": 7,
+      "newly_delivered": 7,
+      "false_protection_on_previously_feasible": 25,
+      "protected_delta_vs_complete": -25
+    },
+    {
+      "scenario": "split_all_shared",
+      "split_groups": "R1,R6,R7,R8",
+      "requests": 700,
+      "delivered": 406,
+      "actually_protected": 299,
+      "falsely_protected": 107,
+      "false_protection_per_delivered": 0.26354679802955666,
+      "delivery_delta_vs_complete": 31,
+      "newly_delivered": 31,
+      "false_protection_on_previously_feasible": 76,
+      "protected_delta_vs_complete": -76
+    }
+  ],
+  "interpretation": [
+    "Each split scenario assigns distinct modeled SRLG IDs to links actually sharing the specified group.",
+    "No geometry, physical links, delay or bandwidth is changed. The optimal planner runs against this incomplete inventory.",
+    "Delivered pairs are reconstructed on the true topology and replayed under every true single-SRLG failure.",
+    "False-protection denominator is delivered pairs within that scenario, not all requests.",
+    "This tests dependence on accurate risk inventories, not a defect in the exact path-pair optimizer."
+  ]
+}

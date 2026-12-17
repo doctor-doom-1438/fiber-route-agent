@@ -1,0 +1,7 @@
+﻿scenario,split_groups,requests,delivered,actually_protected,falsely_protected,false_protection_per_delivered,delivery_delta_vs_complete,newly_delivered,false_protection_on_previously_feasible,protected_delta_vs_complete
+complete_inventory,,700,375,375,0,0.0,0,0,0,0
+split_R1,R1,700,391,352,39,0.09974424552429667,16,16,23,-23
+split_R6,R6,700,378,363,15,0.03968253968253968,3,3,12,-12
+split_R7,R7,700,380,359,21,0.05526315789473684,5,5,16,-16
+split_R8,R8,700,382,350,32,0.08376963350785341,7,7,25,-25
+split_all_shared,"R1,R6,R7,R8",700,406,299,107,0.26354679802955666,31,31,76,-76

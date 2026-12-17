@@ -1,0 +1,126 @@
+{
+  "scope": "Synthetic topology, deterministic routing only; no LLM or real network measurement.",
+  "workload": {
+    "endpoint_pairs": 28,
+    "bandwidths_mbps": [
+      250,
+      750,
+      1000,
+      2000,
+      3500
+    ],
+    "latency_limits_ms": [
+      4,
+      6,
+      8,
+      10,
+      14
+    ],
+    "requests": 700,
+    "policy_runs": 2100,
+    "undirected_endpoint_pairs": true
+  },
+  "policies": [
+    {
+      "strategy": "shortest_two",
+      "requests": 700,
+      "delivered": 423,
+      "fully_protected": 244,
+      "delivery_rate": 0.6042857142857143,
+      "protected_per_request": 0.3485714285714286,
+      "protected_per_delivered": 0.5768321513002365,
+      "false_protected_if_called_protection": 179,
+      "all_srlg_replays_passed": 4852,
+      "all_srlg_replays_total": 5076,
+      "relevant_replays_passed": 1147,
+      "relevant_replays_total": 1371,
+      "median_solve_ms": 0.43945,
+      "failures": {
+        "insufficient_distinct_paths": 70,
+        "bandwidth_infeasible": 175,
+        "latency_infeasible": 32
+      }
+    },
+    {
+      "strategy": "edge_disjoint",
+      "requests": 700,
+      "delivered": 406,
+      "fully_protected": 299,
+      "delivery_rate": 0.58,
+      "protected_per_request": 0.42714285714285716,
+      "protected_per_delivered": 0.7364532019704434,
+      "false_protected_if_called_protection": 107,
+      "all_srlg_replays_passed": 4765,
+      "all_srlg_replays_total": 4872,
+      "relevant_replays_passed": 1302,
+      "relevant_replays_total": 1409,
+      "median_solve_ms": 0.41490000000000005,
+      "failures": {
+        "insufficient_distinct_paths": 70,
+        "bandwidth_infeasible": 175,
+        "no_edge_disjoint_pair": 17,
+        "latency_infeasible": 32
+      }
+    },
+    {
+      "strategy": "srlg_disjoint",
+      "requests": 700,
+      "delivered": 375,
+      "fully_protected": 375,
+      "delivery_rate": 0.5357142857142857,
+      "protected_per_request": 0.5357142857142857,
+      "protected_per_delivered": 1.0,
+      "false_protected_if_called_protection": 0,
+      "all_srlg_replays_passed": 4500,
+      "all_srlg_replays_total": 4500,
+      "relevant_replays_passed": 1414,
+      "relevant_replays_total": 1414,
+      "median_solve_ms": 0.40580000000000005,
+      "failures": {
+        "no_srlg_disjoint_pair": 31,
+        "insufficient_distinct_paths": 70,
+        "bandwidth_infeasible": 175,
+        "no_edge_disjoint_pair": 17,
+        "latency_infeasible": 32
+      }
+    }
+  ],
+  "paired_cost_comparison": [
+    {
+      "strategy": "shortest_two",
+      "matched_requests": 375,
+      "mean_max_latency_ms": 4.665333333333334,
+      "mean_total_latency_ms": 7.857333333333333,
+      "mean_total_hops": 3.96
+    },
+    {
+      "strategy": "edge_disjoint",
+      "matched_requests": 375,
+      "mean_max_latency_ms": 4.855466666666667,
+      "mean_total_latency_ms": 8.068266666666666,
+      "mean_total_hops": 3.9306666666666668
+    },
+    {
+      "strategy": "srlg_disjoint",
+      "matched_requests": 375,
+      "mean_max_latency_ms": 5.1808,
+      "mean_total_latency_ms": 8.3936,
+      "mean_total_hops": 4.034666666666666
+    }
+  ],
+  "verification": {
+    "independent_permutation_oracle_comparisons": 2100,
+    "oracle_mismatches": 0,
+    "independent_fault_cases": 14448,
+    "fault_mismatches": 0
+  },
+  "interpretation": [
+    "shortest_two chooses two different individually feasible shortest simple paths, without joint disjointness.",
+    "Each request is independent. Both paths must individually support the entire requested bandwidth.",
+    "Each fault trial removes all links in one SRLG; no reoptimization or simultaneous multi-SRLG failure is assumed.",
+    "All-SRLG replay includes groups not used by the pair. Relevant replay includes only groups affecting at least one route.",
+    "Replay ratios are deterministic coverage counts, not empirical failure probability or availability.",
+    "Mean costs use only requests feasible under all three policies, to avoid different-population comparisons.",
+    "Timing is one local CPU run, excludes oracle and I/O, and is not a scalable-network performance claim."
+  ]
+}

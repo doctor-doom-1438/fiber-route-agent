@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-15T11:30:32.248256+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "objective_mode": "min_sum",
+  "tests_run": 5,
+  "test_failures": 0,
+  "test_errors": 0,
+  "grid_oracle_comparisons": 336,
+  "grid_objective_differences": 2,
+  "independent_fault_checks": 2424,
+  "additional_oracle_checks": 19,
+  "all_tests_passed": true,
+  "source_sha256": {
+    "engine.py": "8d0ed64650f9ebb992799ab15c4646639127b61377e456a242c90b16729fb7b3",
+    "topology.json": "58426317131558e2bdfe4f8b24b97e6e392ff6333fc7694430b7df92ffd7dc04",
+    "test_engine.py": "a1c5f8f40f66db8ae2b9246bc1bfc972e5041a8bfa6d3824e53cec943ed79feb",
+    "total_cost.py": "b98ebaf743df7fd6133b95424c4d802a4ac9d5f9b03838cb422318ae6f71acc4",
+    "test_total_cost.py": "9b2d6e5df06927e6f3682a13de3652b52646106de450fecaaf175284f921abf3"
+  },
+  "scope": "Adapter verification only; original network benchmark unchanged. No model calls."
+}
